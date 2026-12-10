@@ -276,12 +276,17 @@ p + p {
 
 /* ===== 9. Project cards ===== */
 
+/* Projects gets a wider section than the others so cards fit on one screen */
+#projects {
+  max-width: 1120px;
+}
+
 /* Grid: as many 300px+ columns as fit; wraps to one column on phones */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(2, 1fr);   /* two smaller cards per row */
+  gap: 1.25rem;
+  margin-top: 0.5rem;
 }
 
 /* Each card: dark frosted glass with a faint border */
@@ -341,6 +346,8 @@ p + p {
 }
 
 .project-links {
+  display: flex;
+  gap: 1.25rem;
   margin-top: 1.25rem;
 }
 
@@ -355,27 +362,45 @@ p + p {
   color: #c4b5fd;
 }
 
-/* Card layout: text on the left, screenshot on the right */
-.project-card {
+/* Featured card: spans the whole row, text on the left, screenshot on the right */
+.project-card.featured {
+  grid-column: 1 / -1;                /* stretch across every column of the grid */
   display: grid;
   grid-template-columns: 1.4fr 1fr;   /* text column a bit wider than the image */
   gap: 1.75rem;
   align-items: center;                /* vertically center the image next to the text */
 }
 
+/* Smaller cards: a bit tighter so two fit side by side under the featured one */
+.project-card:not(.featured) {
+  padding: 1.25rem 1.5rem;
+}
+
+.project-card.featured {
+  padding: 1.5rem 1.75rem;
+}
+
+.project-card:not(.featured) .project-desc {
+  font-size: 0.95rem;
+}
+
 /* Project screenshot: shown whole, with rounded corners */
 .project-thumb {
   display: block;
   width: 100%;
-  height: auto;                       /* keep the screenshot's real proportions */
+  height: auto;                       /* keep the screenshot's real proportions... */
+  max-height: 260px;                  /* ...but never taller than this */
+  object-fit: cover;                  /* if capped, crop instead of squishing */
+  object-position: top;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Narrow screens: stack them, with the image on top */
 @media (max-width: 700px) {
-  .project-card {
-    grid-template-columns: 1fr;
+  .project-grid,
+  .project-card.featured {
+    grid-template-columns: 1fr;       /* phones: everything in one column */
   }
   .project-thumb {
     order: -1;                        /* move the image above the text */
