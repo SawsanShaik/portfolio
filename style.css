@@ -384,6 +384,12 @@ p + p {
   font-size: 0.95rem;
 }
 
+/* Smaller cards: screenshot as a short banner across the top */
+.project-card:not(.featured) .project-thumb {
+  height: 160px;
+  margin-bottom: 1rem;
+}
+
 /* Project screenshot: shown whole, with rounded corners */
 .project-thumb {
   display: block;
