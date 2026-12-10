@@ -179,7 +179,14 @@
       <p>I'm always happy to talk about projects, internships, or anything CS. Feel free to reach out!</p>
 
       <div class="contact-links">
-        <a class="contact-btn primary" href="mailto:sawsanshaik@gmail.com">✉ sawsanshaik@gmail.com</a>
+        <!-- Opens a new Gmail message to me in a new tab (works without a mail app) -->
+        <a class="contact-btn primary"
+           href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sawsanshaik@gmail.com"
+           target="_blank" rel="noopener">✉ Email me</a>
+        <!-- Copies my address, for people who use Outlook or another email -->
+        <button class="contact-btn copy-email" type="button" data-email="sawsanshaik@gmail.com">
+          sawsanshaik@gmail.com <span class="copy-status">Copy</span>
+        </button>
         <a class="contact-btn" href="https://github.com/SawsanShaik" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
 

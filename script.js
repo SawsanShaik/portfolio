@@ -126,3 +126,26 @@ document.querySelectorAll(".carousel-btn").forEach((button) => {
     projectGrid.scrollBy({ left: step * direction });
   });
 });
+
+
+// ===== Copy email button =====
+
+const copyButton = document.querySelector(".copy-email");
+const copyStatus = copyButton.querySelector(".copy-status");
+
+copyButton.addEventListener("click", async () => {
+  const email = copyButton.dataset.email;
+  try {
+    await navigator.clipboard.writeText(email);      // modern browsers
+  } catch {
+    // Older browsers: copy from a hidden text box instead
+    const box = document.createElement("textarea");
+    box.value = email;
+    document.body.appendChild(box);
+    box.select();
+    document.execCommand("copy");
+    box.remove();
+  }
+  copyStatus.textContent = "Copied!";
+  setTimeout(() => (copyStatus.textContent = "Copy"), 2000);   // reset after 2 seconds
+});

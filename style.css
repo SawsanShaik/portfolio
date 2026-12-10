@@ -460,6 +460,21 @@ p + p {
   box-shadow: 0 0 30px rgba(139, 124, 246, 0.6);
 }
 
+/* Copy-email button: a <button>, so reset the browser's default button look */
+.contact-btn.copy-email {
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The small "Copy" / "Copied!" label inside it */
+.copy-status {
+  margin-left: 0.5rem;
+  font-size: 0.8rem;
+  color: #c4b5fd;
+}
+
 /* Small copyright line at the bottom */
 .footer-note {
   margin-top: 4rem;
