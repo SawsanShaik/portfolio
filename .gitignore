@@ -3,3 +3,5 @@
 
 # Mac system files
 .DS_Store
+.vercel
+.env*
