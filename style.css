@@ -25,11 +25,11 @@ html {
   scroll-snap-type: y mandatory;  /* always settle on a section (y = vertical) */
 }
 
-/* On short or narrow screens (phones), snap gently so tall
-   sections can still be read all the way through */
+/* On short or narrow screens (phones), turn snapping off so
+   people can scroll freely with their thumb */
 @media (max-width: 768px), (max-height: 600px) {
   html {
-    scroll-snap-type: y proximity;
+    scroll-snap-type: none;       /* no snapping: normal free scrolling */
   }
 }
 
