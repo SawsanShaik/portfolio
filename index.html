@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sawsan Shaik — Portfolio</title>
+  <meta name="description" content="Sawsan Shaik: Computer Science student at UIUC. Projects, experience, and contact info.">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated chrome ribbon background (decoration only, so screen readers skip it) -->
+  <div class="ribbons" aria-hidden="true">
+    <span class="ribbon ribbon-1"></span>
+    <span class="ribbon ribbon-2"></span>
+    <span class="ribbon ribbon-3"></span>
+    <span class="ribbon ribbon-shine"></span>
+  </div>
+
+  <!-- Navigation bar (scrollspy) -->
+  <header class="navbar">
+    <a href="#home" class="logo">Sawsan</a>
+
+    <!-- ☰ button: only shown on phones (see style.css section 12) -->
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <h1>Hi, I'm <span class="gradient-text">Sawsan Shaik</span></h1>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>Hello, I'm Sawsan Shaik, a freshman at the University of Illinois Urbana-Champaign. I 
+          pursuing a B.S. in Computer Science and a minor in Economics (Expected May 2030).
+          I am familiar with Java, HTML, JavaScript, CSS, and FireBase but hope to expand my knowledge to more platforms and 
+          coding languages.  </p>
+          
+      <p>
+        My projects range from tools assisting Illinois farmers to apps helping college students. 
+          I am excited to keep growing as a developer and would love to connect. </p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <div class="project-grid">
+
+        <!-- ===== Project card: copy this whole <article> to add another project ===== -->
+        <article class="project-card">
+          <!-- Left column: text -->
+          <div class="project-info">
+            <p class="project-label">CS 124 Honors · Team project</p>
+            <h3>FarmHelp</h3>
+            <p class="project-desc">
+              A web app that helps Illinois farmers decide whether to plant corn or soybeans.
+              An AI chat assistant pulls from county-level datasets, including average revenue
+              and expected bushels per acre, to recommend the more profitable crop.
+            </p>
+            <p class="project-role"><strong>My role:</strong> frontend and Firebase account management.</p>
+            <ul class="tags">
+              <li>Firebase</li>
+              <li>AI chatbot</li>
+              <li>Frontend</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://farmhelp-two.vercel.app/farmHelp.html" target="_blank" rel="noopener">Live site ↗</a>
+            </div>
+          </div>
+
+          <!-- Right column: screenshot -->
+          <img class="project-thumb" src="images/farmhelp.png"
+               alt="FarmHelp home page: a cartoon farm with a red barn and corn, under the heading 'How can we help farmers?'">
+        </article>
+
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <!-- Timeline: newest first. Copy one <li> block to add an entry. -->
+      <ol class="timeline">
+        <li class="timeline-item">
+          <p class="timeline-date">Fall 2026 – Present</p>
+          <h3>Member <span class="timeline-org">· SIG Ecom</span></h3>
+          <p class="timeline-desc">
+            A computer science and economics club. Learned how prediction markets work and
+            experimented with training an AI model to forecast their outcomes.
+          </p>
+        </li>
+
+        <li class="timeline-item">
+          <p class="timeline-date">Fall 2026</p>
+          <h3>Student <span class="timeline-org">· CS 124 Honors, UIUC</span></h3>
+          <p class="timeline-desc">
+            Built FarmHelp with a team, handling the frontend and Firebase account management.
+          </p>
+        </li>
+
+        <li class="timeline-item">
+          <p class="timeline-date">Nov 2025 – May 2026</p>
+          <h3>Volunteer Sensei <span class="timeline-org">· Code Ninjas</span></h3>
+          <p class="timeline-desc">
+            Taught the IMPACT coding curriculum to students ages 5–16 and collaborated
+            with the instructor team in staff meetings.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>I'm always happy to talk about projects, internships, or anything CS. Feel free to reach out!</p>
+
+      <div class="contact-links">
+        <a class="contact-btn primary" href="mailto:sawsanshaik@gmail.com">✉ sawsanshaik@gmail.com</a>
+        <a class="contact-btn" href="https://github.com/SawsanShaik" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+
+      <p class="footer-note">© 2026 Sawsan Shaik</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Local preview tools, not part of the website
+.claude/
+
+# Mac system files
+.DS_Store
