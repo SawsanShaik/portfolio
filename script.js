@@ -111,3 +111,18 @@ menuToggle.addEventListener("click", () => {
 navLinks.forEach((link) => {
   link.addEventListener("click", () => setMenuOpen(false));
 });
+
+
+// ===== Project scroller: arrow buttons move one card at a time =====
+
+const projectGrid = document.querySelector(".project-grid");
+
+document.querySelectorAll(".carousel-btn").forEach((button) => {
+  button.addEventListener("click", () => {
+    const card = projectGrid.querySelector(".project-card");
+    const gap = parseFloat(getComputedStyle(projectGrid).gap) || 0;
+    const step = card.offsetWidth + gap;              // one card + the space after it
+    const direction = Number(button.dataset.dir);     // -1 = left, 1 = right
+    projectGrid.scrollBy({ left: step * direction });
+  });
+});

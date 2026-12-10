@@ -61,9 +61,10 @@
 
       <div class="project-grid">
 
-        <!-- ===== Featured project: full width, text + screenshot side by side ===== -->
-        <article class="project-card featured">
-          <!-- Left column: text -->
+        <!-- ===== Project card: copy a whole <article> to add another project ===== -->
+        <article class="project-card">
+          <img class="project-thumb" src="images/farmhelp.png" style="object-position: center 38%;"
+               alt="FarmHelp home page: a cartoon farm with a red barn and corn, under the heading 'How can we help farmers?'">
           <div class="project-info">
             <p class="project-label">CS 124 Honors · Team project</p>
             <h3>FarmHelp</h3>
@@ -82,13 +83,8 @@
               <a href="https://farmhelp-two.vercel.app/farmHelp.html" target="_blank" rel="noopener">Live site ↗</a>
             </div>
           </div>
-
-          <!-- Right column: screenshot -->
-          <img class="project-thumb" src="images/farmhelp.png"
-               alt="FarmHelp home page: a cartoon farm with a red barn and corn, under the heading 'How can we help farmers?'">
         </article>
 
-        <!-- ===== Smaller project card: copy this whole <article> to add another ===== -->
         <article class="project-card">
           <img class="project-thumb" src="images/four-year-tracker.jpg"
                alt="4-Year Tracker page: a plan with columns for each semester from Year 1 Fall to Year 4 Spring, plus an AP Credit column">
@@ -136,6 +132,12 @@
           </div>
         </article>
 
+      </div>
+
+      <!-- Arrow buttons for scrolling the projects sideways -->
+      <div class="carousel-controls">
+        <button class="carousel-btn" data-dir="-1" aria-label="Previous project">‹</button>
+        <button class="carousel-btn" data-dir="1" aria-label="Next project">›</button>
       </div>
     </section>
 

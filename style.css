@@ -279,22 +279,45 @@ p + p {
 /* Projects gets a wider section than the others so cards fit on one screen */
 #projects {
   max-width: 1120px;
+  padding-bottom: 1rem;               /* a little tighter so it fits one screen */
 }
 
-/* Grid: as many 300px+ columns as fit; wraps to one column on phones */
+/* Horizontal scroller: cards sit in one row and you scroll sideways */
 .project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);   /* two smaller cards per row */
+  display: flex;
   gap: 1.25rem;
   margin-top: 0.5rem;
+  overflow-x: auto;                   /* sideways scrollbar when cards don't fit */
+  scroll-snap-type: x mandatory;      /* settle on a card, like the page sections */
+  scroll-behavior: smooth;
+  padding-bottom: 0.75rem;            /* room for the scrollbar under the cards */
+
+  /* Styled scrollbar (Firefox) */
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) rgba(255, 255, 255, 0.06);
+}
+
+/* Styled scrollbar (Chrome, Safari, Edge) */
+.project-grid::-webkit-scrollbar {
+  height: 8px;
+}
+.project-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+}
+.project-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  border-radius: 999px;
 }
 
 /* Each card: dark frosted glass with a faint border */
 .project-card {
+  flex: 0 0 min(420px, 85%);          /* fixed card width; never wider than 85% */
+  scroll-snap-align: start;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
-  padding: 1.75rem;
+  padding: 1.25rem 1.5rem;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -362,55 +385,45 @@ p + p {
   color: #c4b5fd;
 }
 
-/* Featured card: spans the whole row, text on the left, screenshot on the right */
-.project-card.featured {
-  grid-column: 1 / -1;                /* stretch across every column of the grid */
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;   /* text column a bit wider than the image */
-  gap: 1.75rem;
-  align-items: center;                /* vertically center the image next to the text */
-}
-
-/* Smaller cards: a bit tighter so two fit side by side under the featured one */
-.project-card:not(.featured) {
-  padding: 1.25rem 1.5rem;
-}
-
-.project-card.featured {
-  padding: 1.5rem 1.75rem;
-}
-
-.project-card:not(.featured) .project-desc {
-  font-size: 0.95rem;
-}
-
-/* Smaller cards: screenshot as a short banner across the top */
-.project-card:not(.featured) .project-thumb {
-  height: 160px;
-  margin-bottom: 1rem;
-}
-
-/* Project screenshot: shown whole, with rounded corners */
+/* Project screenshot: a short banner across the top of each card */
 .project-thumb {
   display: block;
   width: 100%;
-  height: auto;                       /* keep the screenshot's real proportions... */
-  max-height: 260px;                  /* ...but never taller than this */
-  object-fit: cover;                  /* if capped, crop instead of squishing */
+  height: 145px;
+  object-fit: cover;                  /* fill the banner, cropping the extra */
   object-position: top;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1rem;
 }
 
-/* Narrow screens: stack them, with the image on top */
-@media (max-width: 700px) {
-  .project-grid,
-  .project-card.featured {
-    grid-template-columns: 1fr;       /* phones: everything in one column */
-  }
-  .project-thumb {
-    order: -1;                        /* move the image above the text */
-  }
+.project-desc {
+  font-size: 0.95rem;
+}
+
+/* Round arrow buttons under the scroller */
+.carousel-controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.carousel-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.carousel-btn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(139, 124, 246, 0.4);
 }
 
 /* ===== 10. Contact ===== */
@@ -619,5 +632,10 @@ p + p {
 
   .footer-note {
     margin-top: 2.5rem;
+  }
+
+  /* No snapping in the project scroller either: free sideways swiping */
+  .project-grid {
+    scroll-snap-type: none;
   }
 }
